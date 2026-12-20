@@ -117,26 +117,26 @@ function loadQuestions(){
    const group=data[sub]||{};
    Object.entries(group).forEach(([id,q])=>allQuestions.push({...q,id,subject:sub}));
   });
-  setStatus(`Firebase में कुल ${allQuestions.length} प्रश्न उपलब्ध हैं। / ${allQuestions.length} questions available in Firebase.`);
+  setStatus(Firebase में कुल ${allQuestions.length} प्रश्न उपलब्ध हैं। / ${allQuestions.length} questions available in Firebase.);
   renderAdminList();
  },err=>setStatus("प्रश्न लोड नहीं हुए: "+err.message,"bad"));
 }
 function chooseSubject(subject){
  currentSubject=subject;
  quizQuestions=allQuestions.filter(q=>q.subject===subject).sort(()=>Math.random()-.5);
- if(!quizQuestions.length){setStatus(`${subjectNames[subject]} में अभी प्रश्न उपलब्ध नहीं हैं। Admin Panel से प्रश्न जोड़ें।`,"bad");return;}
+ if(!quizQuestions.length){setStatus(${subjectNames[subject]} में अभी प्रश्न उपलब्ध नहीं हैं। Admin Panel से प्रश्न जोड़ें।,"bad");return;}
  currentIndex=0;score=0;show("quizPanel");renderQuestion();
 }
 function renderQuestion(){
  const q=quizQuestions[currentIndex];answered=false;
  $("subjectPill").textContent=subjectNames[currentSubject];
- $("counter").textContent=`प्रश्न ${currentIndex+1} / ${quizQuestions.length}`;
+ $("counter").textContent=प्रश्न ${currentIndex+1} / ${quizQuestions.length};
  $("progressBar").style.width=((currentIndex)/quizQuestions.length*100)+"%";
- $("questionText").innerHTML=`${escapeHtml(q.questionHi||"")}<br><small style="color:#68738c;font-weight:500">${escapeHtml(q.questionEn||"")}</small>`;
+ $("questionText").innerHTML=${escapeHtml(q.questionHi||"")}<br><small style="color:#68738c;font-weight:500">${escapeHtml(q.questionEn||"")}</small>;
  $("options").innerHTML="";
  (q.options||[]).forEach((op,i)=>{
   const b=document.createElement("button");b.className="option";
-  b.innerHTML=`<b>${"ABCD"[i]}.</b> ${escapeHtml(op.hi||"")}<br><small style="color:#68738c">${escapeHtml(op.en||"")}</small>`;
+  b.innerHTML=<b>${"ABCD"[i]}.</b> ${escapeHtml(op.hi||"")}<br><small style="color:#68738c">${escapeHtml(op.en||"")}</small>;
   b.onclick=()=>answer(i);$("options").appendChild(b);
  });
  $("feedback").classList.add("hidden");$("nextBtn").disabled=true;
@@ -147,10 +147,10 @@ function answer(index){
  const buttons=[...$("options").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");if(i===index&&i!==correct)b.classList.add("wrong")});
  const good=index===correct;if(good)score+=4;else score-=1;
  const fb=$("feedback");fb.className="feedback "+(good?"good":"bad");
- fb.innerHTML=`${good?"सही उत्तर! +4 अंक / Correct! +4":"गलत उत्तर! -1 अंक / Incorrect! -1"}<br><b>व्याख्या:</b> ${escapeHtml(q.explanationHi||"")}<br><small>${escapeHtml(q.explanationEn||"")}</small>`;
+ fb.innerHTML=${good?"सही उत्तर! +4 अंक / Correct! +4":"गलत उत्तर! -1 अंक / Incorrect! -1"}<br><b>व्याख्या:</b> ${escapeHtml(q.explanationHi||"")}<br><small>${escapeHtml(q.explanationEn||"")}</small>;
  fb.classList.remove("hidden");$("nextBtn").disabled=false;
 }
-function nextQuestion(){if(!answered)return;if(currentIndex<quizQuestions.length-1){currentIndex++;renderQuestion()}else{show("resultPanel");$("finalScore").textContent=score;$("resultText").textContent=`${subjectNames[currentSubject]} · ${quizQuestions.length} प्रश्न · सही उत्तर +4, गलत उत्तर -1`;}}
+function nextQuestion(){if(!answered)return;if(currentIndex<quizQuestions.length-1){currentIndex++;renderQuestion()}else{show("resultPanel");$("finalScore").textContent=score;$("resultText").textContent=${subjectNames[currentSubject]} · ${quizQuestions.length} प्रश्न · सही उत्तर +4, गलत उत्तर -1;}}
 function goHome(){show("home")}
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
@@ -168,7 +168,7 @@ auth.onAuthStateChanged(user=>{
 });
 $("questionForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("पहले Admin Login करें");return}
- const subject=$("qSubject").value,id=$("editId").value||db.ref(`questions/${subject}`).push().key;
+ const subject=$("qSubject").value,id=$("editId").value||db.ref(questions/${subject}).push().key;
  const q={questionHi:$("qHi").value.trim(),questionEn:$("qEn").value.trim(),
  options:[
  {hi:$("aHi").value.trim(),en:$("aEn").value.trim()},
@@ -177,7 +177,7 @@ $("questionForm").addEventListener("submit",async e=>{
  {hi:$("dHi").value.trim(),en:$("dEn").value.trim()}],
  correct:Number($("qCorrect").value),explanationHi:$("expHi").value.trim(),explanationEn:$("expEn").value.trim(),updatedAt:Date.now()};
  try{
-  await db.ref(`questions/${subject}/${id}`).set(q);
+  await db.ref(questions/${subject}/${id}).set(q);
   alert("प्रश्न सफलतापूर्वक सेव हो गया।");resetForm();
  }catch(err){alert("Save नहीं हुआ: "+err.message)}
 });
@@ -188,7 +188,7 @@ function renderAdminList(){
  if(!items.length){$("adminList").innerHTML='<p class="muted">अभी कोई प्रश्न सेव नहीं है।</p>';return}
  items.forEach(q=>{
   const div=document.createElement("div");div.className="admin-item";
-  const p=document.createElement("p");p.textContent=`${subjectNames[q.subject]} · ${q.questionHi||""}`;div.appendChild(p);
+  const p=document.createElement("p");p.textContent=${subjectNames[q.subject]} · ${q.questionHi||""};div.appendChild(p);
   const small=document.createElement("small");small.className="muted";small.textContent=q.questionEn||"";div.appendChild(small);
   const actions=document.createElement("div");actions.className="admin-actions";
   const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.onclick=()=>editQuestion(q);actions.appendChild(edit);
@@ -206,7 +206,7 @@ function editQuestion(q){
 }
 async function deleteQuestion(q){
  if(!confirm("क्या आप यह प्रश्न हटाना चाहते हैं?"))return;
- try{await db.ref(`questions/${q.subject}/${q.id}`).remove()}catch(e){alert(e.message)}
+ try{await db.ref(questions/${q.subject}/${q.id}).remove()}catch(e){alert(e.message)}
 }
 loadQuestions();
 </script>
