@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b3f"><meta name="description" content="ONLY NEET COMPATITION - Hindi and English quiz game.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b3f">
+<meta name="description" content="ONLY NEET COMPATITION - Hindi and English NEET quiz game.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -11,87 +13,206 @@
 :root{--navy:#101b3f;--blue:#3157d5;--gold:#f5bd45;--ink:#17213b;--muted:#68738c;--bg:#f3f6fc;--white:#fff;--green:#16865b;--red:#c94747}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
 header{background:linear-gradient(135deg,#101b3f,#263f87);color:white;padding:24px 18px 34px;border-radius:0 0 28px 28px}
-.top{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;font-size:23px;letter-spacing:.2px}.brand span{color:var(--gold)}.tag{font-size:12px;color:#d9e2ff}
+.top{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:850;font-size:23px;letter-spacing:.2px}.brand span{color:var(--gold)}.tag{font-size:12px;color:#d9e2ff}
 main{max-width:760px;margin:-17px auto 36px;padding:0 15px}.panel{background:white;border-radius:20px;padding:20px;box-shadow:0 8px 26px #14234b12;margin-bottom:15px}
 h1{font-size:23px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.subject{border:1px solid #e3e8f3;background:#fbfcff;border-radius:15px;padding:16px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}.subject b{display:block;margin-top:8px}.subject small{color:var(--muted)}.emoji{font-size:27px}
-button{font:inherit}.primary{background:var(--blue);color:white;border:0;border-radius:13px;padding:13px 18px;font-weight:700;cursor:pointer;width:100%}.secondary{background:#eef2ff;color:#2846a5;border:0;border-radius:12px;padding:10px 14px;font-weight:650;cursor:pointer}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.pill{background:#eef2ff;color:#3151b7;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+button{font:inherit}.primary{background:var(--blue);color:white;border:0;border-radius:13px;padding:13px 18px;font-weight:700;cursor:pointer;width:100%}.secondary{background:#eef2ff;color:#2846a5;border:0;border-radius:12px;padding:10px 14px;font-weight:650;cursor:pointer}.danger{background:#fff0f0;color:#a52d2d;border:0;border-radius:10px;padding:8px 11px;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.pill{background:#eef2ff;color:#3151b7;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
 .progress{height:8px;background:#e9edf6;border-radius:9px;overflow:hidden;margin:14px 0}.bar{height:100%;background:var(--gold);width:0;transition:width .2s}
 .option{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #e1e6f0;border-radius:13px;padding:14px;margin:9px 0;cursor:pointer;color:var(--ink)}.option:disabled{cursor:default}.option.correct{border-color:var(--green);background:#edfaf4}.option.wrong{border-color:var(--red);background:#fff1f1}
 .feedback{padding:12px;border-radius:12px;font-size:14px;margin:12px 0;background:#f3f6fc}.feedback.good{background:#eaf8f1;color:#126744}.feedback.bad{background:#fff0f0;color:#a52d2d}
-.hidden{display:none}.muted{color:var(--muted);font-size:13px}.score{font-size:42px;font-weight:850;color:var(--blue)}footer{text-align:center;color:#8992a7;font-size:12px;padding:5px 0 22px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.score{font-size:42px;font-weight:850;color:var(--blue)}footer{text-align:center;color:#8992a7;font-size:12px;padding:5px 0 22px}
+input,select,textarea{width:100%;border:1px solid #dce3ef;border-radius:11px;padding:12px;font:inherit;margin:5px 0 12px;background:#fff;color:var(--ink)}label{font-size:13px;font-weight:700}textarea{min-height:75px;resize:vertical}.admin-item{border:1px solid #e4e9f2;border-radius:12px;padding:12px;margin:9px 0}.admin-item p{margin:6px 0}.admin-actions{display:flex;gap:8px;margin-top:8px}.admin-actions button{flex:1}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header><div class="top"><div><div class="brand">ONLY NEET <span>COMPATITION</span></div><div class="tag">ज्ञान से जीत तक · Learn • Play • Grow</div></div><div class="pill">हिंदी + English</div></div></header>
 <main>
 <section id="home" class="panel">
-<h1>अपना ज्ञान परखें! / Test your knowledge!</h1><p class="sub">Choose a subject and start your quiz. हर सही जवाब पर 10 अंक।</p>
-<h2>विषय चुनें / Choose a subject</h2>
+<h1>अपना ज्ञान परखें! / Test your knowledge!</h1><p class="sub">NEET Quiz: Biology, Physics और Chemistry. हर सही जवाब पर 10 अंक।</p>
+<div class="row"><h2>विषय चुनें / Choose a subject</h2><span id="loadStatus" class="muted">प्रश्न लोड हो रहे हैं...</span></div>
 <div class="grid">
-<button class="subject" onclick="start('GK')"><span class="emoji">🌍</span><b>सामान्य ज्ञान</b><small>General Knowledge</small></button>
-<button class="subject" onclick="start('Science')"><span class="emoji">🔬</span><b>विज्ञान</b><small>Science</small></button>
 <button class="subject" onclick="start('Biology')"><span class="emoji">🧬</span><b>जीव विज्ञान</b><small>Biology</small></button>
-<button class="subject" onclick="start('History')"><span class="emoji">🏛️</span><b>इतिहास</b><small>History</small></button>
+<button class="subject" onclick="start('Physics')"><span class="emoji">⚛️</span><b>भौतिक विज्ञान</b><small>Physics</small></button>
+<button class="subject" onclick="start('Chemistry')"><span class="emoji">🧪</span><b>रसायन विज्ञान</b><small>Chemistry</small></button>
 </div>
 </section>
+
 <section id="game" class="panel hidden">
 <div class="row"><span id="subject" class="pill"></span><span class="muted"><span id="num">1</span>/<span id="total">5</span> · <span id="timer">30</span>s</span></div>
 <div class="progress"><div id="bar" class="bar"></div></div>
 <h2 id="question"></h2><div id="options"></div><div id="feedback" class="feedback hidden"></div>
 <button id="next" class="primary hidden" onclick="nextQuestion()">अगला प्रश्न / Next question</button>
 </section>
+
 <section id="result" class="panel hidden" style="text-align:center">
 <div style="font-size:42px">🏆</div><h1>शानदार! / Well played!</h1><p class="sub">आपका स्कोर / Your score</p><div class="score" id="finalScore">0</div><p id="summary" class="sub"></p><button class="primary" onclick="home()">फिर से खेलें / Play again</button>
 </section>
+
 <section class="panel"><div class="row"><div><b>आपकी प्रगति / Your progress</b><div class="muted">इस डिवाइस पर सेव किया गया स्कोर</div></div><div class="score" style="font-size:25px" id="best">0</div></div></section>
-</main><footer>ONLY NEET COMPATITION · Educational quiz game · Version 1.0</footer>
+
+<section class="panel">
+<div class="row"><div><b>Admin Panel</b><div class="muted">केवल अधिकृत Admin के लिए</div></div><button class="secondary" id="adminToggle" onclick="toggleAdmin()">Admin Login</button></div>
+<div id="adminArea" class="hidden" style="margin-top:16px">
+<div id="loginBox">
+<p class="muted">Admin के Firebase Email/Password से लॉगिन करें।</p>
+<label>Email</label><input id="adminEmail" type="email" placeholder="Admin email">
+<label>Password</label><input id="adminPassword" type="password" placeholder="Password">
+<button class="primary" onclick="adminLogin()">Login</button>
+<p id="loginMessage" class="muted"></p>
+</div>
+<div id="adminTools" class="hidden">
+<div class="row"><b id="adminWelcome">Admin</b><button class="secondary" onclick="adminLogout()">Logout</button></div>
+<h2 style="margin-top:18px">प्रश्न जोड़ें / Edit Question</h2>
+<input id="editId" type="hidden">
+<label>Subject</label><select id="qSubject"><option value="Biology">Biology</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option></select>
+<label>Question (Hindi + English)</label><textarea id="qText" placeholder="प्रश्न लिखें / Write question"></textarea>
+<label>Option A</label><input id="opt0" placeholder="Option A">
+<label>Option B</label><input id="opt1" placeholder="Option B">
+<label>Option C</label><input id="opt2" placeholder="Option C">
+<label>Option D</label><input id="opt3" placeholder="Option D">
+<label>Correct Answer</label><select id="qAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+<label>Explanation / व्याख्या</label><textarea id="qExplanation" placeholder="उत्तर की व्याख्या"></textarea>
+<button class="primary" onclick="saveQuestion()">प्रश्न Save करें</button>
+<button class="secondary" style="width:100%;margin-top:8px" onclick="clearQuestionForm()">फॉर्म साफ करें</button>
+<p id="adminMessage" class="muted"></p>
+<div class="row" style="margin-top:18px"><h2>Online Questions</h2><button class="secondary" onclick="loadQuestions()">Refresh</button></div>
+<div id="adminQuestionList"></div>
+</div>
+</div>
+</section>
+</main>
+<footer>ONLY NEET COMPATITION · NEET Quiz · Version 2.0</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const data={
-GK:[
-["भारत की राजधानी क्या है? / What is the capital of India?",["Mumbai / मुंबई","New Delhi / नई दिल्ली","Kolkata / कोलकाता","Chennai / चेन्नई"],1,"नई दिल्ली भारत की राजधानी है। / New Delhi is the capital of India."],
-["भारत का राष्ट्रीय पशु कौन है? / What is India's national animal?",["Lion / शेर","Elephant / हाथी","Bengal Tiger / बंगाल टाइगर","Leopard / तेंदुआ"],2,"भारत का राष्ट्रीय पशु बंगाल टाइगर है। / The Bengal tiger is India's national animal."],
-["सौरमंडल का सबसे बड़ा ग्रह कौन है? / Largest planet?",["Earth / पृथ्वी","Jupiter / बृहस्पति","Mars / मंगल","Venus / शुक्र"],1,"बृहस्पति सौरमंडल का सबसे बड़ा ग्रह है। / Jupiter is the largest planet."],
-["भारत का संविधान कब लागू हुआ? / When did India's Constitution come into effect?",["15 Aug 1947","26 Jan 1950","2 Oct 1950","26 Nov 1949"],1,"संविधान 26 जनवरी 1950 को लागू हुआ। / It came into effect on 26 January 1950."],
-["विश्व पर्यावरण दिवस कब मनाया जाता है? / World Environment Day?",["5 June","22 April","1 May","10 December"],0,"विश्व पर्यावरण दिवस 5 जून को मनाया जाता है। / World Environment Day is observed on 5 June."]
-],
-Science:[
-["बल की SI इकाई क्या है? / SI unit of force?",["Joule / जूल","Newton / न्यूटन","Watt / वाट","Pascal / पास्कल"],1,"बल की SI इकाई न्यूटन है। / The SI unit of force is the newton."],
-["पानी का रासायनिक सूत्र क्या है? / Chemical formula of water?",["CO₂","O₂","H₂O","NaCl"],2,"पानी में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होते हैं। / Water contains two hydrogen atoms and one oxygen atom."],
-["प्रकाश की गति सबसे अधिक किसमें होती है? / Light travels fastest in?",["Water / पानी","Glass / काँच","Vacuum / निर्वात","Oil / तेल"],2,"प्रकाश की गति निर्वात में सबसे अधिक होती है। / Light travels fastest in a vacuum."],
-["विद्युत धारा की SI इकाई क्या है? / SI unit of electric current?",["Ampere / एम्पियर","Volt / वोल्ट","Ohm / ओम","Watt / वाट"],0,"विद्युत धारा की SI इकाई एम्पियर है। / The SI unit is ampere."],
-["अम्ल का pH सामान्यतः कितना होता है? / Acids generally have pH?",["Above 7","Equal to 7","Below 7","Equal to 14"],2,"अम्लीय विलयन का pH 7 से कम होता है। / Acidic solutions have pH below 7."]
-],
-Biology:[
-["कोशिका का पावरहाउस किसे कहते हैं? / Powerhouse of the cell?",["Nucleus / केंद्रक","Mitochondria / माइटोकॉन्ड्रिया","Ribosome / राइबोसोम","Golgi body / गॉल्जी बॉडी"],1,"माइटोकॉन्ड्रिया ATP उत्पादन में प्रमुख भूमिका निभाता है। / Mitochondria play a major role in ATP production."],
-["मानव रक्त का लाल रंग किसके कारण होता है? / Red colour of human blood is due to?",["Chlorophyll / क्लोरोफिल","Haemoglobin / हीमोग्लोबिन","Insulin / इंसुलिन","Keratin / केराटिन"],1,"हीमोग्लोबिन में लौह युक्त हीम समूह होता है। / Haemoglobin contains iron-bearing heme groups."],
-["पौधों में प्रकाश संश्लेषण कहाँ होता है? / Photosynthesis mainly occurs in?",["Mitochondria","Chloroplast / हरितलवक","Nucleus","Vacuole / रिक्तिका"],1,"हरितलवक में क्लोरोफिल होता है। / Chloroplasts contain chlorophyll."],
-["DNA का पूरा नाम क्या है? / Full form of DNA?",["Deoxyribonucleic Acid","Dinitrogen Acid","Ribonuclear Acid","Deoxy Nitric Atom"],0,"DNA का पूरा नाम Deoxyribonucleic Acid है।"],
-["मानव हृदय में कितने कक्ष होते हैं? / How many chambers in human heart?",["Two / दो","Three / तीन","Four / चार","Five / पाँच"],2,"मानव हृदय में चार कक्ष होते हैं। / The human heart has four chambers."]
-],
-History:[
-["1857 का विद्रोह कहाँ से शुरू हुआ? / Where did the Revolt of 1857 begin?",["Delhi / दिल्ली","Meerut / मेरठ","Kanpur / कानपुर","Lucknow / लखनऊ"],1,"1857 का विद्रोह मेरठ से शुरू हुआ। / The revolt began at Meerut."],
-["सम्राट अशोक किस वंश से संबंधित थे? / Ashoka belonged to which dynasty?",["Gupta / गुप्त","Maurya / मौर्य","Mughal / मुगल","Chola / चोल"],1,"अशोक मौर्य वंश के शासक थे। / Ashoka was a Mauryan ruler."],
-["ताजमहल किसने बनवाया? / Who commissioned the Taj Mahal?",["Akbar / अकबर","Babur / बाबर","Shah Jahan / शाहजहाँ","Humayun / हुमायूँ"],2,"शाहजहाँ ने मुमताज़ महल की याद में ताजमहल बनवाया। / Shah Jahan commissioned it in memory of Mumtaz Mahal."],
-["भारत छोड़ो आंदोलन किस वर्ष शुरू हुआ? / Quit India Movement began in?",["1930","1942","1947","1919"],1,"भारत छोड़ो आंदोलन 1942 में शुरू हुआ। / It began in 1942."],
-["प्राचीन नालंदा विश्वविद्यालय किस राज्य में स्थित था? / Ancient Nalanda was in which present-day state?",["Uttar Pradesh","Bihar","Madhya Pradesh","Odisha"],1,"नालंदा वर्तमान बिहार में स्थित है। / Nalanda is in present-day Bihar."]
-]};
-const labels={GK:"सामान्य ज्ञान / General Knowledge",Science:"विज्ञान / Science",Biology:"जीव विज्ञान / Biology",History:"इतिहास / History"};
-let list=[],idx=0,score=0,locked=false,clock=null,remaining=30;
+// Firebase project configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyD8NYnR8qcWCTWBk0ak_GGFad5UgykiYM",
+  authDomain: "only-neet-compatition.firebaseapp.com",
+  databaseURL: "https://only-neet-compatition-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "only-neet-compatition",
+  storageBucket: "only-neet-compatition.firebasestorage.app",
+  messagingSenderId: "405929726674",
+  appId: "1:405929726674:web:47e50294565ee7f568530b"
+};
+const ADMIN_EMAIL = "mrscomputerinstitute@gmail.com";
+const ADMIN_UID = "HmR9Yqcfr6UY0yAG0Y3GsEN3hy72";
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+
+const labels={Biology:"जीव विज्ञान / Biology",Physics:"भौतिक विज्ञान / Physics",Chemistry:"रसायन विज्ञान / Chemistry"};
+let onlineQuestions=[],list=[],idx=0,score=0,locked=false,clock=null,remaining=30;
 function el(id){return document.getElementById(id)}
+function setMessage(id,msg){el(id).textContent=msg}
 function home(){clearInterval(clock);el('home').classList.remove('hidden');el('game').classList.add('hidden');el('result').classList.add('hidden');updateBest()}
-function start(subject){list=[...data[subject]].sort(()=>Math.random()-.5);idx=0;score=0;el('home').classList.add('hidden');el('result').classList.add('hidden');el('game').classList.remove('hidden');el('subject').textContent=labels[subject];el('total').textContent=list.length;showQuestion()}
-function showQuestion(){locked=false;remaining=30;let q=list[idx];el('num').textContent=idx+1;el('timer').textContent=remaining;el('bar').style.width=(idx/list.length*100)+'%';el('question').textContent=q[0];el('feedback').className='feedback hidden';el('next').classList.add('hidden');el('options').innerHTML='';q[1].forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>answer(i);el('options').appendChild(b)});clearInterval(clock);clock=setInterval(()=>{remaining--;el('timer').textContent=remaining;if(remaining<=0)answer(-1)},1000)}
-function answer(choice){if(locked)return;locked=true;clearInterval(clock);let q=list[idx],ok=choice===q[2];if(ok)score+=10;[...el('options').children].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('correct');else if(i===choice)b.classList.add('wrong')});el('feedback').textContent=(ok?'सही जवाब! +10 अंक / Correct! +10 points. ':'सही उत्तर / Correct answer: ')+q[1][q[2]]+'. '+q[3];el('feedback').className='feedback '+(ok?'good':'bad');el('next').textContent=idx===list.length-1?'परिणाम देखें / See result':'अगला प्रश्न / Next question';el('next').classList.remove('hidden')}
+function loadQuestions(){
+  el('loadStatus').textContent='प्रश्न लोड हो रहे हैं...';
+  db.ref('questions').once('value').then(snap=>{
+    const raw=snap.val()||{};
+    onlineQuestions=Object.entries(raw).map(([id,q])=>({...q,id})).filter(q=>q.subject&&q.question&&Array.isArray(q.options)&&q.options.length===4);
+    el('loadStatus').textContent=onlineQuestions.length+' प्रश्न उपलब्ध';
+    renderAdminQuestions();
+  }).catch(err=>{
+    el('loadStatus').textContent='लोड नहीं हुआ';
+    console.error(err);
+    alert('Firebase से प्रश्न लोड नहीं हुए: '+err.message);
+  });
+}
+function start(subject){
+  const pool=onlineQuestions.filter(q=>q.subject===subject);
+  if(!pool.length){alert(subject+' के प्रश्न अभी Firebase में उपलब्ध नहीं हैं। Admin से प्रश्न जोड़वाएँ।');return}
+  list=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(5,pool.length));
+  idx=0;score=0;el('home').classList.add('hidden');el('result').classList.add('hidden');el('game').classList.remove('hidden');
+  el('subject').textContent=labels[subject];el('total').textContent=list.length;showQuestion();
+}
+function showQuestion(){
+  locked=false;remaining=30;let q=list[idx];el('num').textContent=idx+1;el('timer').textContent=remaining;el('bar').style.width=(idx/list.length*100)+'%';el('question').textContent=q.question;
+  el('feedback').className='feedback hidden';el('next').classList.add('hidden');el('options').innerHTML='';
+  q.options.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>answer(i);el('options').appendChild(b)});
+  clearInterval(clock);clock=setInterval(()=>{remaining--;el('timer').textContent=remaining;if(remaining<=0)answer(-1)},1000);
+}
+function answer(choice){
+  if(locked)return;locked=true;clearInterval(clock);let q=list[idx],ok=choice===Number(q.answer);if(ok)score+=10;
+  [...el('options').children].forEach((b,i)=>{b.disabled=true;if(i===Number(q.answer))b.classList.add('correct');else if(i===choice)b.classList.add('wrong')});
+  el('feedback').textContent=(ok?'सही जवाब! +10 अंक / Correct! +10 points. ':'सही उत्तर / Correct answer: ')+q.options[Number(q.answer)]+'. '+(q.explanation||'');
+  el('feedback').className='feedback '+(ok?'good':'bad');el('next').textContent=idx===list.length-1?'परिणाम देखें / See result':'अगला प्रश्न / Next question';el('next').classList.remove('hidden');
+}
 function nextQuestion(){idx++;if(idx<list.length)showQuestion();else finish()}
-function finish(){el('game').classList.add('hidden');el('result').classList.remove('hidden');el('finalScore').textContent=score+'/50';el('summary').textContent='आपने '+list.length+' में से '+(score/10)+' सही किए। / You got '+(score/10)+' out of '+list.length+' correct.';let best=Math.max(Number(localStorage.getItem('gqbest')||0),score);localStorage.setItem('gqbest',best);updateBest()}
+function finish(){
+  el('game').classList.add('hidden');el('result').classList.remove('hidden');el('finalScore').textContent=score+'/'+(list.length*10);
+  el('summary').textContent='आपने '+list.length+' में से '+(score/10)+' सही किए। / You got '+(score/10)+' out of '+list.length+' correct.';
+  let best=Math.max(Number(localStorage.getItem('gqbest')||0),score);localStorage.setItem('gqbest',best);updateBest();
+}
 function updateBest(){el('best').textContent=localStorage.getItem('gqbest')||0}
+function toggleAdmin(){el('adminArea').classList.toggle('hidden')}
+function adminLogin(){
+  const email=el('adminEmail').value.trim().toLowerCase(),password=el('adminPassword').value;
+  if(email!==ADMIN_EMAIL){setMessage('loginMessage','यह Admin email अधिकृत नहीं है।');return}
+  auth.signInWithEmailAndPassword(email,password).then(cred=>{
+    if(cred.user.uid!==ADMIN_UID){auth.signOut();throw new Error('यह अकाउंट Admin UID से मेल नहीं खाता।')}
+    setMessage('loginMessage','Login सफल।');showAdmin(cred.user);loadQuestions();
+  }).catch(err=>setMessage('loginMessage','Login नहीं हुआ: '+err.message));
+}
+function showAdmin(user){
+  if(!user||user.email.toLowerCase()!==ADMIN_EMAIL||user.uid!==ADMIN_UID)return;
+  el('loginBox').classList.add('hidden');el('adminTools').classList.remove('hidden');el('adminToggle').textContent='Admin Panel';
+  el('adminWelcome').textContent='Logged in: '+user.email;renderAdminQuestions();
+}
+function adminLogout(){auth.signOut().then(()=>{el('adminTools').classList.add('hidden');el('loginBox').classList.remove('hidden');el('adminPassword').value='';el('adminToggle').textContent='Admin Login'})}
+auth.onAuthStateChanged(user=>{
+  if(user&&user.email&&user.email.toLowerCase()===ADMIN_EMAIL&&user.uid===ADMIN_UID)showAdmin(user);
+  else {el('adminTools').classList.add('hidden');el('loginBox').classList.remove('hidden')}
+});
+function saveQuestion(){
+  const user=auth.currentUser;
+  if(!user||user.uid!==ADMIN_UID){setMessage('adminMessage','पहले Admin Login करें।');return}
+  const question=el('qText').value.trim(),options=[0,1,2,3].map(i=>el('opt'+i).value.trim()),explanation=el('qExplanation').value.trim();
+  if(!question||options.some(x=>!x)){setMessage('adminMessage','प्रश्न और चारों विकल्प भरना जरूरी है।');return}
+  const record={subject:el('qSubject').value,question,options,answer:Number(el('qAnswer').value),explanation,updatedAt:Date.now()};
+  const id=el('editId').value;
+  const ref=id?db.ref('questions/'+id):db.ref('questions').push();
+  ref.set(record).then(()=>{setMessage('adminMessage','प्रश्न Firebase में Save हो गया।');clearQuestionForm();loadQuestions()})
+  .catch(err=>setMessage('adminMessage','Save नहीं हुआ: '+err.message));
+}
+function clearQuestionForm(){el('editId').value='';el('qSubject').value='Biology';el('qText').value='';[0,1,2,3].forEach(i=>el('opt'+i).value='');el('qAnswer').value='0';el('qExplanation').value=''}
+function editQuestion(id){
+  const q=onlineQuestions.find(x=>x.id===id);if(!q)return;
+  el('editId').value=id;el('qSubject').value=q.subject;el('qText').value=q.question;
+  q.options.forEach((v,i)=>el('opt'+i).value=v);el('qAnswer').value=String(q.answer);el('qExplanation').value=q.explanation||'';
+  el('adminMessage').textContent='अब बदलाव करके Save करें।';window.scrollTo({top:el('adminArea').offsetTop,behavior:'smooth'});
+}
+function deleteQuestion(id){
+  if(!confirm('क्या आप यह प्रश्न Delete करना चाहते हैं?'))return;
+  db.ref('questions/'+id).remove().then(()=>{setMessage('adminMessage','प्रश्न Delete हो गया।');loadQuestions()})
+  .catch(err=>setMessage('adminMessage','Delete नहीं हुआ: '+err.message));
+}
+function renderAdminQuestions(){
+  const box=el('adminQuestionList');if(!box)return;
+  if(!onlineQuestions.length){box.innerHTML='<p class="muted">अभी Firebase में कोई प्रश्न नहीं है। ऊपर दिए फॉर्म से प्रश्न जोड़ें।</p>';return}
+  box.innerHTML='';
+  onlineQuestions.forEach(q=>{
+    const item=document.createElement('div');item.className='admin-item';
+    const title=document.createElement('b');title.textContent='['+q.subject+'] '+q.question;item.appendChild(title);
+    const p=document.createElement('p');p.className='muted';p.textContent='सही उत्तर: '+(q.options[Number(q.answer)]||'');item.appendChild(p);
+    const actions=document.createElement('div');actions.className='admin-actions';
+    const edit=document.createElement('button');edit.className='secondary';edit.textContent='Edit';edit.onclick=()=>editQuestion(q.id);
+    const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>deleteQuestion(q.id);
+    actions.append(edit,del);item.appendChild(actions);box.appendChild(item);
+  });
+}
 updateBest();
-</script><script>
+loadQuestions();
+</script>
+<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
 }
 </script>
-</body></html>
+</body>
+</html>
